@@ -1,0 +1,16 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: lbk-12c
+  title: LBK-12C, Freelancer Pricing Calculator
+  description: Calculadora de preço para designers freelancer em forma de dispositivo 3D, calibrada ao mercado brasileiro.
+  annotations:
+    github.com/project-slug: leobeckerdesign/lbk-12c
+  links:
+    - url: https://lbk-12c.leobecker.com
+      title: Produção
+spec:
+  type: website
+  lifecycle: production
+  owner: user:leobeckerdesign
+  system: lbk

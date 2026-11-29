@@ -2,12 +2,16 @@
 
 Calculadora de preço para designers freelancer em forma de dispositivo 3D (React 18 + React Three Fiber + modelo GLB feito no Blender), com fallback 2D em CSS quando não há WebGL. No ar em https://lbk-12c.leobecker.com (nginx estático, deploy manual).
 
-Nota central no vault LBK: `Memory/project_lbk_12c_calculator.md` (infraestrutura e uuid do deploy ficam lá, não aqui)
-
 ## Comandos
 - `pnpm install`: instalar (lockfile do pnpm; `pnpm-workspace.yaml` restringe binários nativos a linux/win32 e glibc).
 - `pnpm dev`: http://localhost:5173 (pula para a 5174 se a 5173 estiver ocupada). `?edit=1` na URL abre o editor de layout (leva, gizmos, orbit).
 - `pnpm build`: `vite build` para `dist/`. É a única checagem: não há testes, lint nem typecheck (o esbuild não confere tipos).
+
+## Documentação
+- Visão geral, arquitetura e operação: `docs/README.md`
+- Decisões: `docs/adr/` (leia o ADR aceito mais recente do assunto antes de mudar arquitetura)
+- Modelo 3D (mapa de nós e convenções): `MODEL_INTEGRATION.md`
+- Handbook LBK: `lbk-vault:LBK/Padrão de conhecimento.md`. Nota central do sistema no vault, com a infraestrutura e o uuid do deploy (ficam lá, não aqui): `lbk-vault:Projects/lbk-12c/lbk-12c.md`
 
 ## Publicar
 1. A branch local de trabalho é `feat/blender-glb-model`, que acompanha `origin/main`. Levar à `main` com `git push origin HEAD:main`. O push sozinho NÃO publica (sem webhook).
@@ -15,7 +19,7 @@ Nota central no vault LBK: `Memory/project_lbk_12c_calculator.md` (infraestrutur
 3. Deploy manual do app `lbk-12c` no Coolify (dados na nota central do vault). O build usa o `Dockerfile` do repo.
 4. Conferir: `/` 200 com os headers de segurança e `/models/lbk12c.glb` 200 como `model/gltf-binary`, com o arquivo inteiro.
 
-## Regras
+## Regras deste repositório
 - O repositório é PÚBLICO: nada de infraestrutura interna (uuid, IP, túnel, nome de máquina) em arquivo versionado, README incluído.
 - Dependências 3D fixas no ecossistema do React 18 (`three` 0.169, `@react-three/fiber` 8, `drei` 9, `postprocessing` 2). R3F 9 exige React 19 e arrisca Radix e MUI: não subir sem pedido do Leo.
 - Docker: o estágio de build tem de ser glibc (`node:20-bookworm-slim`). Alpine/musl quebra, porque o lockfile só resolve o rollup nativo glibc.
